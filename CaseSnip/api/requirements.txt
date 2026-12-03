@@ -1,0 +1,7 @@
+# torch==2.6.0 (CPU build) is installed first, from the PyTorch index: see the Dockerfile
+transformers==5.15.0
+numpy==2.2.6
+pymupdf==1.28.2
+fastapi==0.115.12
+uvicorn==0.34.2
+python-multipart==0.0.20
