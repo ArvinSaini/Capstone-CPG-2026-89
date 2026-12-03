@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-q63NRG33mZCfYtebULCpHpR2yANe7v+bKB9J4WVoXhc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://ratio-finder-api.jollysmoke-1f9abbac.malaysiawest.azurecontainerapps.io; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="ratio-api" content="https://ratio-finder-api.jollysmoke-1f9abbac.malaysiawest.azurecontainerapps.io">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaseSnip · Judgment to ratio in seconds</title>
+<meta name="description" content="File an Indian court judgment. CaseSnip flags the paragraphs that carry the decision, quoted exactly as the court wrote them.">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="google-site-verification" content="5xLTK47yYNgHWrFBRAkOQfah9c2vAPrljlGbTJzwoYc" />
+<link rel="canonical" href="https://casesnip.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CaseSnip">
+<meta property="og:url" content="https://casesnip.vercel.app/">
+<meta property="og:title" content="CaseSnip · Judgment to ratio in seconds">
+<meta property="og:description" content="File an Indian court judgment. CaseSnip flags the paragraphs that carry the decision, quoted exactly as the court wrote them.">
+<meta property="og:image" content="https://casesnip.vercel.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CaseSnip: find the ratio in any judgment">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js": "sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ",
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js": "sha384-ZGqh+dJjt6z9NHsWYYt+TPDFj8y+2If7naI6a6AkkyNZyH51CVS3HTWFh0njp4k6"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- the rotating seal, reused across the page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="seal-ring" d="M 60,60 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"/>
+    <symbol id="scales" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 8v30M16 40h16M11 14h26"/>
+        <circle cx="24" cy="8" r="1.6" fill="currentColor"/>
+        <path d="M11 14l-6 13h12zM37 14l-6 13h12z"/>
+        <path d="M5 27a6 3.2 0 0 0 12 0M31 27a6 3.2 0 0 0 12 0"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" data-home>
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#scales"/></svg>
+      <span>Case<em>Snip</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how" data-home>How it works</a>
+      <a href="#record" data-home>Watch it read</a>
+      <a href="#evidence" data-home>Accuracy</a>
+      <a href="#questions" data-home>Questions</a>
+      <a class="btn btn-green" href="#top" data-home data-focus-upload>File a judgment</a>
+    </nav>
+  </div>
+</header>
+
+<!-- home -->
+<main id="view-home">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="docket"><span class="docket-dot"></span>Matter no. 01 · Indian court judgments</p>
+        <h1>Find the <span class="marked"><em>ratio</em></span> in any judgment.</h1>
+        <p class="lede">File a judgment as a PDF. CaseSnip reads each paragraph alongside the rest of the judgment
+          and flags the three that carry the decision, in the court's own words.</p>
+
+        <form id="upload" class="folder" novalidate>
+          <span class="folder-tab">File a judgment</span>
+          <label class="folder-body" id="drop">
+            <span class="folder-label">
+              <span class="fl-row"><span class="fl-k">Matter</span><span class="fl-v" id="chosen-name">Drop a judgment PDF here</span></span>
+              <span class="fl-row"><span class="fl-k">Accepts</span><span class="fl-v">PDF with selectable text · up to 20 MB</span></span>
+            </span>
+            <span class="btn btn-ink folder-btn" aria-hidden="true">Choose PDF</span>
+            <span class="tape" aria-hidden="true"><i></i></span>
+            <span class="stamp stamp-received" id="received" aria-hidden="true">Received</span>
+            <input id="file" type="file" accept="application/pdf,.pdf" aria-label="Choose a judgment PDF">
+          </label>
+          <div class="folder-actions" id="chosen" hidden>
+            <button class="btn btn-green" type="submit">Find the reasons →</button>
+            <button class="link" type="button" id="clear-file">Remove</button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+        <p class="hero-foot">
+          <button class="link" type="button" id="try-sample">Or open a sample judgment →</button>
+          <span>Files are deleted after reading.</span>
+        </p>
+      </div>
+
+      <figure class="exhibit" aria-hidden="true">
+        <div class="paper-stack">
+          <div class="sheet">
+            <p class="sheet-head">JUDGMENT</p>
+            <div class="sheet-para"><span class="pn">1</span><span class="ln" style="width:96%"></span><span class="ln" style="width:100%"></span><span class="ln" style="width:58%"></span></div>
+            <div class="sheet-para"><span class="pn">2</span><span class="ln" style="width:100%"></span><span class="ln" style="width:92%"></span><span class="ln" style="width:97%"></span><span class="ln" style="width:40%"></span></div>
+            <div class="sheet-para is-ratio"><span class="pn">3</span><span class="ln" style="width:99%"></span><span class="ln" style="width:94%"></span><span class="ln" style="width:72%"></span><span class="flag flag-2">2</span></div>
+            <div class="sheet-para"><span class="pn">4</span><span class="ln" style="width:100%"></span><span class="ln" style="width:66%"></span></div>
+            <div class="sheet-para is-ratio"><span class="pn">5</span><span class="ln" style="width:97%"></span><span class="ln" style="width:100%"></span><span class="ln" style="width:93%"></span><span class="ln" style="width:51%"></span><span class="flag flag-1">1</span></div>
+            <div class="sheet-para"><span class="pn">6</span><span class="ln" style="width:100%"></span><span class="ln" style="width:85%"></span></div>
+            <div class="sheet-para is-ratio"><span class="pn">7</span><span class="ln" style="width:95%"></span><span class="ln" style="width:62%"></span><span class="flag flag-3">3</span></div>
+            <div class="sheet-para"><span class="pn">8</span><span class="ln" style="width:44%"></span></div>
+          </div>
+        </div>
+        <span class="sticker s-1">ratio decidendi</span>
+        <span class="sticker s-2">obiter dicta, skipped</span>
+        <span class="sticker s-3">headnote set aside</span>
+        <svg class="seal seal-hero" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="57" class="seal-bg"/>
+          <circle cx="60" cy="60" r="34" class="seal-in"/>
+          <g class="seal-spin"><text><textPath href="#seal-ring" startOffset="0" textLength="280" lengthAdjust="spacing">QUOTES, NEVER REWRITES · READ ONCE · </textPath></text></g>
+          <use href="#scales" x="42" y="40" width="36" height="36" class="seal-icon"/>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- the cause-list board -->
+  <section class="causelist" aria-label="In numbers">
+    <div class="board-head"><span class="led"></span>Cause list · the figures</div>
+    <div class="ticker"><div class="ticker-track" id="ticker">
+      <span><b>Item 1</b> 9,700 judgments studied</span>
+      <span><b>Item 2</b> 973 held-out judgments tested</span>
+      <span><b>Item 3</b> Mean average precision 0.51, against 0.31 for the last three paragraphs</span>
+      <span><b>Item 4</b> 3 paragraphs flagged in each judgment</span>
+      <span><b>Item 5</b> Supreme Court judgments, 1950s to 1990s</span>
+    </div></div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap how-grid">
+      <div class="cause-title" aria-label="How it works">
+        <p class="ct-court">In the matter of a long judgment</p>
+        <p class="ct-party">The Reader <span class="ct-dots"></span><span class="ct-role">Appellant</span></p>
+        <p class="ct-v">versus</p>
+        <p class="ct-party">A forty-page judgment <span class="ct-dots"></span><span class="ct-role">Respondent</span></p>
+        <p class="ct-held"><span>Held:</span> read the three paragraphs that decide it, and know where they are.</p>
+        <svg class="seal seal-small" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="57" class="seal-bg"/>
+          <circle cx="60" cy="60" r="34" class="seal-in"/>
+          <g class="seal-spin"><text><textPath href="#seal-ring" textLength="280" lengthAdjust="spacing">CASESNIP · HOW IT WORKS · CASESNIP · </textPath></text></g>
+          <use href="#scales" x="42" y="40" width="36" height="36" class="seal-icon"/>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>In four <em>grounds</em>.</h2>
+        <p class="sub">The model does not write anything. It picks which of the court's own paragraphs matter most.</p>
+        <ol class="grounds">
+          <li><span class="g-no">I.</span><div><h3>Read</h3><p>The PDF is split at the court's own paragraph numbers, and InLegalBERT, a model trained on Indian legal text, reads each paragraph.</p></div></li>
+          <li><span class="g-no">II.</span><div><h3>Weigh</h3><p>Two further layers let each paragraph take the rest of the judgment into account before it is scored.</p></div></li>
+          <li><span class="g-no">III.</span><div><h3>Rank</h3><p>Each paragraph is scored relative to the others in the same judgment, and the top three are chosen.</p></div></li>
+          <li><span class="g-no">IV.</span><div><h3>Flag</h3><p>You see the three in full, where each one sits, and the whole judgment marked up like a brief.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- live court record: a replay of a real run -->
+  <section class="record" id="record">
+    <div class="wrap">
+      <div class="record-head">
+        <p class="eyebrow light">Watch it read</p>
+        <h2>The court record, <em>live</em>.</h2>
+        <p>A replay of a real run on <i>Ram Rattan v. State of U.P.</i> (1976). The paragraphs, scores and picks come
+          from the model. The replay is slowed down so you can follow it.</p>
+      </div>
+      <div class="record-grid">
+        <div class="window">
+          <div class="win-bar"><span class="rivets"><i></i><i></i><i></i></span>Clerk's log<span class="pill pill-live" id="rec-status">Waiting</span></div>
+          <ol class="clerk" id="rec-log"></ol>
+          <div class="counters">
+            <div><b id="rec-read">0</b><span>passages read</span></div>
+            <div><b id="rec-head">…</b><span>headnote</span></div>
+            <div><b id="rec-chosen">0</b><span>flagged</span></div>
+          </div>
+        </div>
+        <div class="window">
+          <div class="win-bar"><span class="rivets"><i></i><i></i><i></i></span>Passages, scored in context<button class="pill pill-btn" type="button" id="rec-replay">Replay</button></div>
+          <ol class="rows" id="rec-rows"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="rules">
+    <div class="wrap">
+      <p class="eyebrow">What it will and won't do</p>
+      <h2>Rules of <em>this court</em>.</h2>
+      <ol class="rules">
+        <li><span class="rule-no">Rule 1</span><h3>It only quotes.</h3><p>Passages appear exactly as they are in the judgment. Nothing is paraphrased, shortened or generated.</p></li>
+        <li><span class="rule-no">Rule 2</span><h3>A score is a ranking.</h3><p>It compares a paragraph with the others in the same judgment. It is not a probability, and nothing on this site is legal advice.</p></li>
+        <li><span class="rule-no">Rule 3</span><h3>The headnote is removed.</h3><p>If the PDF has an editor's headnote, it is taken out before reading, so the model cannot copy from it.</p></li>
+        <li><span class="rule-no">Rule 4</span><h3>Files are not kept.</h3><p>Your PDF is read to produce the result and then deleted. There are no accounts and no history.</p></li>
+        <li><span class="rule-no">Rule 5</span><h3>It learned from older judgments.</h3><p>It was trained on Supreme Court judgments from the 1950s to the 1990s. It also reads newer and High Court judgments, but it was not tested on them.</p></li>
+        <li><span class="rule-no">Rule 6</span><h3>It needs selectable text.</h3><p>Scanned PDFs are images. Run them through OCR first.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block shelf-block" id="evidence">
+    <div class="wrap evidence">
+      <div>
+        <p class="eyebrow">How well it works</p>
+        <h2>On the <em>shelf</em>.</h2>
+        <p class="sub">Each volume is one way of picking paragraphs. Its height shows how often those picks matched the paragraphs
+          behind the editor's headnote, across 973 Supreme Court judgments the model did not see in training.</p>
+        <p class="claim">0.51 <span>vs</span> 0.31</p>
+        <p class="claim-note">Mean average precision. 0.31 is what you get by taking the last three paragraphs.</p>
+      </div>
+      <div class="shelf-wrap">
+        <div class="shelf" id="shelf"></div>
+        <div class="plank"></div>
+        <details class="numbers">
+          <summary>See the exact figures</summary>
+          <table class="ev-table">
+            <thead><tr><th>Method</th><th>Mean avg. precision</th><th>Top pick correct</th></tr></thead>
+            <tbody id="ev-rows"></tbody>
+          </table>
+          <p>Averaged over several training runs. CaseSnip and the attention-only variant are statistically tied, and both
+            are well ahead of the simple rules. The reference paragraphs were matched to headnotes automatically; no legal expert marked them.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="questions">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2>From the <em>bench</em>.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>What is the ratio decidendi?</summary>
+          <p>The reasoning a court relies on to reach its decision. It is the part of a judgment that binds later courts. In the judgments we tested, it was usually somewhere in the middle of the judgment rather than at the end.</p></details>
+        <details><summary>Why three paragraphs?</summary>
+          <p>The model was trained to find the three paragraphs that together best cover an editor's headnote, and it was measured on three.</p></details>
+        <details><summary>What does a paragraph's score mean?</summary>
+          <p>It shows how strongly the model ranks that paragraph against the others in the same judgment. It is not a probability, and scores from two judgments cannot be compared.</p></details>
+        <details><summary>How does it find the outcome?</summary>
+          <p>It reads the judgment's own closing words, such as "Appeal dismissed.", and quotes them. If the judgment does not end in the usual way, a second model reads the whole judgment and gives its best guess, marked as a guess. On 53,352 complete Delhi High Court judgments, that model matched the stated outcome 93% of the time.</p></details>
+        <details><summary>How does it find the areas of law?</summary>
+          <p>A third model reads the whole judgment and picks from ten areas: constitutional, criminal, civil, tax, service, property, family, corporate, arbitration and consumer. Next to each area it lists what the judgment cites for it, so you can check. On held-out Supreme Court judgments, 95% of the areas it named matched the reference labels, and it found 95% of them.</p></details>
+        <details><summary>Does it work on High Court judgments?</summary>
+          <p>It will read them. It learned from Supreme Court judgments, mostly from before 2000, and was not tested on High Court judgments, so treat the result as a starting point.</p></details>
+        <details><summary>Is my PDF stored?</summary>
+          <p>No. The file is read once to produce the result and then deleted. Even so, please don't upload anything confidential.</p></details>
+        <details><summary>Why did it say my PDF has no text?</summary>
+          <p>It is probably a scanned image. Run it through OCR (most PDF readers can do this) and upload the new file.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <svg class="seal seal-big" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="57" class="seal-bg"/>
+        <circle cx="60" cy="60" r="34" class="seal-in"/>
+        <g class="seal-spin"><text><textPath href="#seal-ring" textLength="280" lengthAdjust="spacing">THE COURT'S OWN REASONS · CASESNIP · </textPath></text></g>
+        <use href="#scales" x="42" y="40" width="36" height="36" class="seal-icon"/>
+      </svg>
+      <h2>The reasons are already <em>in the judgment</em>.</h2>
+      <p>File it and see which paragraphs carry the decision.</p>
+      <a class="btn btn-cream" href="#top" data-home data-focus-upload>File a judgment</a>
+    </div>
+  </section>
+</main>
+
+<!-- reading -->
+<main id="view-reading" class="reading" hidden aria-live="polite">
+  <div class="wrap reading-grid">
+    <div class="reading-folder" aria-hidden="true">
+      <span class="folder-tab">In chambers</span>
+      <div class="rf-body">
+        <div class="rf-sheet"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><i class="scanline"></i></div>
+      </div>
+    </div>
+    <div>
+      <p class="docket"><span class="docket-dot is-live"></span><span id="reading-file">Sample judgment</span></p>
+      <h1>Reading the judgment…</h1>
+      <ol class="clerk clerk-light" id="reading-log"></ol>
+      <button class="link" type="button" id="cancel">Cancel</button>
+    </div>
+  </div>
+</main>
+
+<!-- result -->
+<main id="view-result" class="result" hidden>
+  <div class="wrap" id="results">
+    <div class="result-bar" data-reveal="0">
+      <button class="btn btn-ghost" type="button" data-home data-focus-upload>← File another judgment</button>
+      <span class="result-tools">
+        <button class="link" type="button" id="dl-md">Download .md</button>
+        <button class="link" type="button" id="dl-json">Download .json</button>
+        <button class="link" type="button" id="print">Print</button>
+      </span>
+    </div>
+
+    <header class="caption" data-reveal="0">
+      <p class="cap-docket" id="r-docket"></p>
+      <div class="cap-title" id="r-title"></div>
+      <div class="cap-stamps" id="r-stamps"></div>
+      <p class="cap-outcome" id="r-outcome" data-reveal="1" hidden></p>
+      <div class="cap-areas" id="r-areas" data-reveal="1" hidden></div>
+      <p class="cap-meta" id="r-meta" data-reveal="1"></p>
+    </header>
+
+    <section class="reasons" aria-labelledby="h-reasons">
+      <div class="section-label" data-reveal="2"><h2 id="h-reasons">The ratio, <em>flagged</em></h2><span>Ranked, most important first</span></div>
+      <div id="r-reasons"></div>
+    </section>
+
+    <section class="summary" aria-labelledby="h-summary" data-reveal="6">
+      <div class="section-label"><h2 id="h-summary">In reading <em>order</em></h2><span>The same paragraphs, as they appear</span></div>
+      <div class="summary-text" id="r-summary"></div>
+      <button class="link" type="button" id="copy-summary">Copy</button>
+    </section>
+
+    <details class="notes" data-reveal="6"><summary>Notes and limitations</summary><ul id="r-notes"></ul></details>
+
+    <section aria-labelledby="h-judgment" data-reveal="6">
+      <div class="section-label"><h2 id="h-judgment">The whole <em>judgment</em></h2><span>Marked up like a brief: the stronger the highlight, the higher the paragraph is ranked</span></div>
+      <div class="judgment-tools"><button class="link" type="button" id="toggle-top">Show only the flagged paragraphs</button></div>
+      <div class="brief">
+        <div class="judgment" id="r-judgment"></div>
+        <div class="brief-flags" id="r-flags"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>CaseSnip · research prototype · not legal advice</span>
+    <span><a href="#how" data-home>How it works</a> · <a href="#questions" data-home>Questions</a></span>
+  </div>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
