@@ -182,3 +182,7 @@ precision when one is available; the CaseSnip model service runs on CPU.
 - Judgment PDFs, dataset caches and trained model files are not included.
 - The models and the CaseSnip application are research prototypes and do not give
   legal advice.
+
+## Licence
+
+Copyright (c) 2026 the authors. All rights reserved. See [`LICENSE`](LICENSE).
