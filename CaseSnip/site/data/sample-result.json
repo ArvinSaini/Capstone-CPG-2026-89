@@ -1,0 +1,311 @@
+{
+ "file": "Ram_Rattan_And_Ors_vs_State_Of_Uttar_Pradesh_on_26_November,_1976.pdf",
+ "model": {
+  "name": "integral",
+  "kept_epoch": 2,
+  "val_map": 0.5072064948773936
+ },
+ "document": {
+  "n_paragraphs": 25,
+  "numbering": "fallback",
+  "headnote_found": true,
+  "headnote_usable": true,
+  "stated_verdict": "dismissed"
+ },
+ "scoring": {
+  "mode": "single pass (as evaluated)",
+  "windows": [
+   [
+    0,
+    25
+   ]
+  ],
+  "n_scored": 25,
+  "window_size": 64
+ },
+ "outcome": {
+  "source": "judgment",
+  "label": "dismissed",
+  "evidence": "Appeal dismissed.",
+  "confidence": null
+ },
+ "ratio": [
+  {
+   "index": 11,
+   "para_no": 12,
+   "score": 2.2516,
+   "rank": 1,
+   "position": 0.4583,
+   "text": "In such circumstances the law requires that the true\nowner should dispossess the trespasser by taking recourse to the remedies available under the law. In view of the clear finding of the High Court that the complainant Ram Khelawan even after\nencroachment had established his possession over the land in dispute for two to three weeks before\nthe occur- rence, for the purpose of criminal law, the complainant must be treated to be in actual\nphysical possession of the land so as to have a right of private defence to defend his possession even\nagainst the true-owner. While it may not be possible to lay down a rule of universal application as to\nwhen the possession of a trespasser becomes complete and accomplished, yet, as this Court has\nindicated recently, one of the tests is to find out who had grown the crop on the land in dispute."
+  },
+  {
+   "index": 14,
+   "para_no": 15,
+   "score": 1.8552,
+   "rank": 2,
+   "position": 0.5833,
+   "text": "The nature of possession of the tres- passer would however be a matter to be decided on\nfacts and circumstances of each case; (iii) the process of dispossession of the true owner by the trespasser must be complete and final and\nmust be acquiesced in by the true owner; and\n(iv) that one of the usual tests to determine the quality of settled possessions, in the case of\nculturable land, would be whether or not the trespasser, after having taken possession, had grown\nany crop. If the crop had been grown by the trespasser, then even the true Owner has no right to\ndestroy the crop grown by the trespasser and take forcible possession, in which case the tres- passer\nwill have a right of private defence and the true owner will have no right of private defence.\"\nIn this case there is a clear finding of the High Court and the Sessions Judge that the complainant\nRam Khelawan had encroached upon the land in dispute, had converted it into culturable field and\nhad grown paddy crop which the com- plainants' party was trying to weed out on the day when the\noccurrence took place."
+  },
+  {
+   "index": 15,
+   "para_no": 16,
+   "score": 1.5786,
+   "rank": 3,
+   "position": 0.625,
+   "text": "In these circumstances, therefore, the complainant was undoubtedly in\nposses- (1) [1975] Supp. S.C.R. 299. sion of the land and the appellants had no right to commit trespass on the land and engage the\ncomplainants in a seri- ous fight. As the complainant Ram Khelawan was in peaceful possession of\nthe land to the knowledge of the appellants, he was in law entitled to defend his possession. The\ncom- plainant, therefore, was fully justified in protesting to the accused when they tried to pass\nthrough his field and caused damage to the paddy crop by forcibly taking the bullocks through the\nfield. In these circumstances the appellants who were undoubtedly the aggressors and had opened\nthe. assault could not claim any right of private defence either of person or property."
+  }
+ ],
+ "summary": {
+  "para_nos": [
+   12,
+   15,
+   16
+  ],
+  "text": "In such circumstances the law requires that the true\nowner should dispossess the trespasser by taking recourse to the remedies available under the law. In view of the clear finding of the High Court that the complainant Ram Khelawan even after\nencroachment had established his possession over the land in dispute for two to three weeks before\nthe occur- rence, for the purpose of criminal law, the complainant must be treated to be in actual\nphysical possession of the land so as to have a right of private defence to defend his possession even\nagainst the true-owner. While it may not be possible to lay down a rule of universal application as to\nwhen the possession of a trespasser becomes complete and accomplished, yet, as this Court has\nindicated recently, one of the tests is to find out who had grown the crop on the land in dispute.\n\nThe nature of possession of the tres- passer would however be a matter to be decided on\nfacts and circumstances of each case; (iii) the process of dispossession of the true owner by the trespasser must be complete and final and\nmust be acquiesced in by the true owner; and\n(iv) that one of the usual tests to determine the quality of settled possessions, in the case of\nculturable land, would be whether or not the trespasser, after having taken possession, had grown\nany crop. If the crop had been grown by the trespasser, then even the true Owner has no right to\ndestroy the crop grown by the trespasser and take forcible possession, in which case the tres- passer\nwill have a right of private defence and the true owner will have no right of private defence.\"\nIn this case there is a clear finding of the High Court and the Sessions Judge that the complainant\nRam Khelawan had encroached upon the land in dispute, had converted it into culturable field and\nhad grown paddy crop which the com- plainants' party was trying to weed out on the day when the\noccurrence took place.\n\nIn these circumstances, therefore, the complainant was undoubtedly in\nposses- (1) [1975] Supp. S.C.R. 299. sion of the land and the appellants had no right to commit trespass on the land and engage the\ncomplainants in a seri- ous fight. As the complainant Ram Khelawan was in peaceful possession of\nthe land to the knowledge of the appellants, he was in law entitled to defend his possession. The\ncom- plainant, therefore, was fully justified in protesting to the accused when they tried to pass\nthrough his field and caused damage to the paddy crop by forcibly taking the bullocks through the\nfield. In these circumstances the appellants who were undoubtedly the aggressors and had opened\nthe. assault could not claim any right of private defence either of person or property."
+ },
+ "faithfulness": null,
+ "reference": null,
+ "paragraphs": [
+  {
+   "index": 0,
+   "para_no": 1,
+   "score": -0.4382,
+   "rank": null,
+   "position": 0.0,
+   "text": "CRIMINAL APPELLATE JURISDICTION: Criminal Appeal No. 282 of 1971. (Appeal by Special Leave from the Judgment and Order dated 12-4-1971 of the Allahabad High\nCourt in Criminal Appeal No.. 1909/68). S.K. Mehta, for the appellants. D.P. Uniyal and O.P. Rana, for the respondent, R.L. Kohli, for the Intervener. The Judgment of the Court was delivered by FAZAL ALI, J. It is a peculiar feature of our criminal\nlaw that where a trespasser has succeeded in taking recent wrongful possession of the property\nvested in the public for common enjoyment, the members of the village or the real owner are not\nRam Rattan And Ors vs State Of Uttar Pradesh on 26 November, 1976\nIndian Kanoon - http://indiankanoon.org/doc/1661290/\n2\n\nentitled in law to throw out the trespasser but have to take recourse to the legal remedies available,\nand if any member of the public tries to secure public property from the possession of the trespasser\nhe is normal- ly visited with the onerous penalty of law."
+  },
+  {
+   "index": 1,
+   "para_no": 2,
+   "score": -1.8733,
+   "rank": null,
+   "position": 0.0417,
+   "text": "This is what appears to have happened in\nthis appeal by special leave in which the appellants appear to have got themselves involved in an\narmed conflict with the prosecution party resulting in the death of the deceased, injuries to some of\nthe prosecu- tion witnesses and injuries to three of the accused them- selves. The prosecution case in short is that on July 18, 1966, at about 7-30 to 8-00 in the morning when\nRam Khelawan and his companions were removing weeds from the paddy crop sown by them in the\nfield which included a portion of the Chak Road which had recently been encroached by the\ncomplainants' party and amalgamated with their fields, Ram Ratan and Ram Samujh armed with\nlathis and Din Bandhu and Ram Sajiwan carrying a ballam and Biroo respectively entered the field\nof Ram Khelawan with their bullocks and insited on passing through the field along with their\nbullocks, which according to them was a public road."
+  },
+  {
+   "index": 2,
+   "para_no": 3,
+   "score": -1.5842,
+   "rank": null,
+   "position": 0.0833,
+   "text": "The complainants protested against the\nhighhanded action of the party of the accused on which Ram Ratan exhorted his companions to\nassault the deceased Murli as a consequence of which Ram Sajiwan as- saulted Murli in the\nabdomen with his Biroo as a result of which MurIi sustained serious injuries and fell down in the\nfield and ultimately succumbed to the injuries. The other members of the complainants' party,\nnamely, Ram Khela- wan Manohar Sarabjit, Mewa Lal and Satrohan were also assaulted by Ram\nRatan and his party. Soon after the occurrence Rameshwar Pathak, a police officer, who happened\nto be present at the spot recorded the statement of P.W. 1 Ram Khelawan which was treated as the\nF.I.R. and after conducting the usual investigation submitted a chargesheet against all the accused\npersons who were put on trial before the Sessions Judge, Barabanki."
+  },
+  {
+   "index": 3,
+   "para_no": 4,
+   "score": -1.0746,
+   "rank": null,
+   "position": 0.125,
+   "text": "The Learned Sessions Judge\nacquitted the accused Din Bandhu and convicted the appellant Ram Sajiwan under s. 302 I.P.C. Ram Ratan and Ram Samujh were convicted under ss. 326/34 I.P.C. and sentenced to eight years'\nrigorous imprisonment. Three appellants Ram Ratan, Ram Sajiwan and Ram Samujh were further\nconvicted under s. 447 I.P.C. to three months' rigorous imprisonment and under ss. 324/34 I.P.C. to\ntwo years 'rigorous imprison- ment under each of the two counts. and under ss. 323/34 I.P.C. to six\nmonths' rigorous imprisonment and ordered that all the sentences shall run concurrently. The\naccused persons filed an appeal before the High Court of Allahabad which was also dismissed and\nthereafter they obtained spe- cial leave of this Court and hence this appeal before us."
+  },
+  {
+   "index": 4,
+   "para_no": 5,
+   "score": -0.8208,
+   "rank": null,
+   "position": 0.1667,
+   "text": "The defence of the accused was that shortly before the occurrence proceedings for consolidation of\nholdings had taken place in the village as a result of which the Revenue authorities provided a Chak\nRoad which passed through plot Nos. 853, 854, 864, 823 and 887. This Chak Road was meant to\nboa public road to enable the. residents of the village to pass through this road with their cattle. This\nroad happened to be adjacent to the field of Ram Khelawan P.W. 1 and he took undue advantage of\nthe proximity of the road and encroached upon the same and amalgamated it with his cultiv- able\nfield. The accused persons wanted t0 assert their lawful right over the Chak Road and it was the\nprosecution party which was the aggressor and started assaulting the accused as a result of which\nthree persons on the side of the accused received serious injuries."
+  },
+  {
+   "index": 5,
+   "para_no": 6,
+   "score": 1.0846,
+   "rank": null,
+   "position": 0.2083,
+   "text": "The accused, there- fore, assaulted\nthe deceased in self-defence. Even other- wise, the accused pleaded innocence. Ram Rattan And Ors vs State Of Uttar Pradesh on 26 November, 1976\nIndian Kanoon - http://indiankanoon.org/doc/1661290/\n3\n\nBoth the courts below have come to a concurrent finding of fact that the occurrence took place as\nalleged by the prosecution and that the accused persons were the aggressors and had opened the\nassault on the deceased. The Trial Court has also the High Court have concurrently found, on a full\nand complete appreciation of the evidence., that although the place of occurrence was a part of the\nChak Road, yet the complainant Ram Khelawan had encroached on the same and some time before\nthe occurrence had brought the land under culti- vation over which he had grown paddy crop."
+  },
+  {
+   "index": 6,
+   "para_no": 7,
+   "score": -1.6266,
+   "rank": null,
+   "position": 0.25,
+   "text": "The\nevidence of the Sub-Inspector who visited the spot clearly shows that he found paddy crop grown at\nthe height of 4 or 6 digits. The learned counsel for the appellants has not been able to show that the\nconcurrent finding of fact arrived at by the Ses- sions Judge and the High Court on this point is in\nany way not borne out by the evidence. The learned counsel for the appellants submitted two points\nbefore us. In the first place, he submitted that the finding of the High Court impliedly shows that the\naccused were trying to, assert their lawful right over the Chak Road which was wrongfully occupied\nby the complainant and was in possession of the villagers."
+  },
+  {
+   "index": 7,
+   "para_no": 8,
+   "score": -1.1978,
+   "rank": null,
+   "position": 0.2917,
+   "text": "The accused, therefore, had every right to\nthrow out the complainants' party who were trespassers by force. The accused were, therefore,\nacting in the exercise of their right of private defence of person and property and were. justified in\ncausing the death of the deceased, particularly in view of the serious injuries received by three of the\nparty of the accused. Reliance was placed, particularly on the Injury Reports of Ram Samujh,\nHarnam and Ram Ratan. It appears that Ram Samujh received two injuries one being a lacerated\nwound 3 cm X 3/4 cm X 1 cm deep on the posterior part of head and a contusion on the right side of\nthe head, while Harnam had four contusions and Ram Ratan had two."
+  },
+  {
+   "index": 8,
+   "para_no": 9,
+   "score": -0.6937,
+   "rank": null,
+   "position": 0.3333,
+   "text": "lacerated wounds in the\nregion of the ear, one punctured wound in the left forearm and one contusion. It was submitted that\nin view of the serious injuries, some of which were inflicted by sharp-cutting weapons, it would not\nbe said that the appellants had exceeded their right of private defence. The argument is no doubt\nattractive, but on closer scrutiny we find that it is not tenable. In view of the clear finding of the High\nCourt and the Sessions Judge that the land in dispute was in the settled possession of the\ncomplainant Ram Khelawan who rightly or wrongly encroached upon the road and convert- ed it\ninto his cultivable land the accused had no right to throw the complainant by force."
+  },
+  {
+   "index": 9,
+   "para_no": 10,
+   "score": -2.6206,
+   "rank": null,
+   "position": 0.375,
+   "text": "In fact the\nSessions Judge found thus:\n\"There is also no doubt that from the evidence on record adduced by the prosecution\nand the defence, it appears that the Chak Road, if any was existing, was encroached\nupon by Ram Khelawan and his family members. .......... So far as the question\nwhether the Chak Road was encroached upon, there was hardly any discrepancy\nbetween the statements of the prosecution witnesses and the defence. It has been\nadmitted by Ram Khelawan P.W. 1 that before the occurrence Ram Rattan and\nseveral other villagers whose Chaks are situated in the east of Ram Khelawan Chak\nused to say that he had encroached upon the Chak Road, and that in the absence of\nthat Chak Road, from where they should take their bullocks to their Chaks."
+  },
+  {
+   "index": 10,
+   "para_no": 11,
+   "score": -2.0893,
+   "rank": null,
+   "position": 0.4167,
+   "text": "...........From these admissions also it is amply proved that in fact there was a Chak\nRoad but it was later encroached upon by the complainant Ram Khelawan.\"\nThe High Court also found:\nRam Rattan And Ors vs State Of Uttar Pradesh on 26 November, 1976\nIndian Kanoon - http://indiankanoon.org/doc/1661290/\n4\n\n\"It is thus clear that assuming that the consolidation authorities had formed a Chak\nRoad adjoining the Chak of Ram KheIawan, it had been taken possession of by Ram\nKhelawan included in his Chak ploughed by him and paddy crop had been sown\ntherein. It is thus obvi- ous that Ram Khelawan had established his possession over\nthe land where the incident took place and had been in peaceful possession thereof\nfor 2 to 3 weeks at least before the occurrence took place.\"\nIt is well settled that a true owner has every right to dispossess or throw out a trespasser, while the\ntrespasser is in the act or process of trespassing and has not accom- plished his possession, but this\nright is not available to the true owner if the trespasser has been successful in accomplishing his\npossession to the knowledge of the true owner."
+  },
+  {
+   "index": 11,
+   "para_no": 12,
+   "score": 2.2516,
+   "rank": 1,
+   "position": 0.4583,
+   "text": "In such circumstances the law requires that the true\nowner should dispossess the trespasser by taking recourse to the remedies available under the law. In view of the clear finding of the High Court that the complainant Ram Khelawan even after\nencroachment had established his possession over the land in dispute for two to three weeks before\nthe occur- rence, for the purpose of criminal law, the complainant must be treated to be in actual\nphysical possession of the land so as to have a right of private defence to defend his possession even\nagainst the true-owner. While it may not be possible to lay down a rule of universal application as to\nwhen the possession of a trespasser becomes complete and accomplished, yet, as this Court has\nindicated recently, one of the tests is to find out who had grown the crop on the land in dispute."
+  },
+  {
+   "index": 12,
+   "para_no": 13,
+   "score": -2.3175,
+   "rank": null,
+   "position": 0.5,
+   "text": "In\nPuran Singh & Others v. State of Punjab(1), this matter was comprehensively considered and on of\nus (Fazal Ali, J.) who spoke for the Court observed as follows:\n\"We, however, think that this is not what this Court meant in defining the nature of\nthe settled possession. It is indeed difficult to lay down any hard and fast rule as to. when the possession of a trespasser can mature into a settled possession. But what\nthis Court really meant was that the posses- sion of a trespasser must be effective,\nundis- turbed and to the knowledge of the owner or without any attempt at\nconcealment. For instance a stray or a casual act of possession would not amount to\nsettled possession."
+  },
+  {
+   "index": 13,
+   "para_no": 14,
+   "score": -0.5036,
+   "rank": null,
+   "position": 0.5417,
+   "text": "There is no special charm or magic in the word 'settled possession'\nnor is it a ritualistic formula which can be confined in a strait jacket but it has been\nused to mean such clear and effective possession of a person, even if he is a\ntrespasser, who gets the right under the criminal law to defend his property against\nattack even by the true owner ................ Thus in our opinion the nature of possession\nin such cases which may entitle a trespasser to exercise the right of private defence of\nproperty and person should contain the following attributes:\n(i) that the trespasser must be in actual physical possession of property over a\nsufficiently long period; (ii) that the possession must be to the knowledge either express or implied of the\nowner or without any attempt at concealment and which contains an element of\nanimus pros-\nRam Rattan And Ors vs State Of Uttar Pradesh on 26 November, 1976\nIndian Kanoon - http://indiankanoon.org/doc/1661290/\n5\n\nsendie."
+  },
+  {
+   "index": 14,
+   "para_no": 15,
+   "score": 1.8552,
+   "rank": 2,
+   "position": 0.5833,
+   "text": "The nature of possession of the tres- passer would however be a matter to be decided on\nfacts and circumstances of each case; (iii) the process of dispossession of the true owner by the trespasser must be complete and final and\nmust be acquiesced in by the true owner; and\n(iv) that one of the usual tests to determine the quality of settled possessions, in the case of\nculturable land, would be whether or not the trespasser, after having taken possession, had grown\nany crop. If the crop had been grown by the trespasser, then even the true Owner has no right to\ndestroy the crop grown by the trespasser and take forcible possession, in which case the tres- passer\nwill have a right of private defence and the true owner will have no right of private defence.\"\nIn this case there is a clear finding of the High Court and the Sessions Judge that the complainant\nRam Khelawan had encroached upon the land in dispute, had converted it into culturable field and\nhad grown paddy crop which the com- plainants' party was trying to weed out on the day when the\noccurrence took place."
+  },
+  {
+   "index": 15,
+   "para_no": 16,
+   "score": 1.5786,
+   "rank": 3,
+   "position": 0.625,
+   "text": "In these circumstances, therefore, the complainant was undoubtedly in\nposses- (1) [1975] Supp. S.C.R. 299. sion of the land and the appellants had no right to commit trespass on the land and engage the\ncomplainants in a seri- ous fight. As the complainant Ram Khelawan was in peaceful possession of\nthe land to the knowledge of the appellants, he was in law entitled to defend his possession. The\ncom- plainant, therefore, was fully justified in protesting to the accused when they tried to pass\nthrough his field and caused damage to the paddy crop by forcibly taking the bullocks through the\nfield. In these circumstances the appellants who were undoubtedly the aggressors and had opened\nthe. assault could not claim any right of private defence either of person or property."
+  },
+  {
+   "index": 16,
+   "para_no": 17,
+   "score": 0.4298,
+   "rank": null,
+   "position": 0.6667,
+   "text": "For these\nreasons, therefore, we agree with the finding of the High Court that the accused are not entitled to\nclaim the right of private defence, nor can it be said that in causing the murderous assault on the\ndeceased they had merely exercised their right of private defence of property. It is true that the\nappellants were trying to exercise their lawful right over a portion of the land which had been left\napart as a public road for the use of villagers by the Revenue authorities, but as a complaint had\nalready been filed before the Pan- chayat the appellant should have allowed the law to take its course\ninstead of taking the law in their own hands by making an armed trespass into the property."
+  },
+  {
+   "index": 17,
+   "para_no": 18,
+   "score": -0.5376,
+   "rank": null,
+   "position": 0.7083,
+   "text": "However, there can be no doubt that there was no common intention on the part of all the accused\nto cause the death of the deceased Murli or to cause grievous injuries to him which was an individual\nact of the appellant Ram Sajiwan. The other appellants Ram Rattan and Ram Samujh, therefore,\ncannot be convicted under ss. 325/34 I.P.C. Another point canvassed before us by counsel for the appellant was that although three persons on\nthe side of the accused had sustained serious injuries, the prosecution has not given any explanation\nwhich shows that the origin of the prosecution is shrouded in mystery. This contention is also\nwithout any substance. The evidence of the eye witnesses examined by the prosecution clearly shows\nthat some of them were also armed with lathis and sharp-cutting weapons, and they have also stated\nthat they wielded their weapons when the accused attached the complainants' party and that this\nwas done in selfdefence."
+  },
+  {
+   "index": 18,
+   "para_no": 19,
+   "score": 0.1037,
+   "rank": null,
+   "position": 0.75,
+   "text": "In view of the injuries on the person of the deceased and the prosecution\nRam Rattan And Ors vs State Of Uttar Pradesh on 26 November, 1976\nIndian Kanoon - http://indiankanoon.org/doc/1661290/\n6\n\nwitnesses, name- ly, Manohar, Sarabjit, Mewa Lal, Satrohan and Ram Khelawan, there can be no. doubt that there was a mutual fight. Thus in the instant case, the prosecution has given sufficient\nexplanation for the injuries sustained by the accused per- sons and the prosecution case cannot be\nthrown out on this ground. Lastly it was submitted that so far as Ram Sajiwan was concerned the evidence given by the eye\nwitnesses regarding the manner of the assault is inconsistent with the medical evidence. In this\nconnection reliance was placed by counsel for the: appellants on the evidence of the Doctor which is\nto the effect that the injury on the deceased Mufti was undoubtedly caused by a Biroo but it could\nhave been caused only if the Biroo after being struck in the abdomen was rotated."
+  },
+  {
+   "index": 19,
+   "para_no": 20,
+   "score": -0.4201,
+   "rank": null,
+   "position": 0.7917,
+   "text": "Much capital has\nbeen made out of this admission made by the Doctor,but on a close scrutiny we find that this\ncircumstance is not sufficient to put the prosecution out of court. There is clear and consistent\nevidence of the eye witnesses that the deceased had been assaulted in the abdomen and this fact has\nbeen accepted by the two courts concurrently that the deceased Murli was assaulted by Ram Sajiwan\nwith a Biroo. The medi- cal evidence clearly shows that the deceased had an injury in the abdomen\nwhich could be caused by a Biroo. The exact manner in which the Biroo was pierced in the abdomen\nof the deceased could not have been observed by the witnesses, particularly in view of the mutual\nfight."
+  },
+  {
+   "index": 20,
+   "para_no": 21,
+   "score": 0.4436,
+   "rank": null,
+   "position": 0.8333,
+   "text": "Since the injury could be caused if the Biroo was rotated after being pierced, it must be\npresumed in the circumstances that the assailant must have rotated the Biroo after having pierced it\nin the abdomen of the deceased, otherwise the injuries could not have been caused to the deceased. In these cir- cumstances, therefore, we are not able to agree with counsel for the appellants that the\nassault on the deceased by Ram Sajiwan is in any way inconsistent with the medical evi- dence. For\nthese reasons, therefore, we find ourselves in agreement with the High Court that the prosecution\nhas proved its case against this accused beyond reasonable doubt. The injuries caused by the other appellants on the person of Manohar, Sarabjit, Mewa Lal, Satrohan\nand Ram Khelawan have been proved by the eye witness whose evidence has been accepted by the\nHigh Court as also the Sessions Judge.."
+  },
+  {
+   "index": 21,
+   "para_no": 22,
+   "score": -0.1541,
+   "rank": null,
+   "position": 0.875,
+   "text": "We see no reason to interfere with the assessment of the\nevidence by the two Courts. The only point that remains for consideration is as to the exact offence committed by the appellants. In the first place, once it is held that the appellants had no right of private defence of person of\nproperty, appellant Ram Sajiwan cannot escape conviction under s. 302 I.P.C. simpliciter, because\nthe injury caused by him to the deceased was suffi- cient to cause the death of the deceased. The\nappellant Ram Sajiwan was rightly convicted under s. 302 I.P.C. and as the minimum sentence is\nlife imprisonment we cannot do anything about the sentence either. We would like to observe,\nhowev- er, that the facts, of the case do raise some amount of sympathy for the accused Ram\nSajiwan who was really trying to assert his lawful right against the complainant who was a\ntrespasser."
+  },
+  {
+   "index": 22,
+   "para_no": 23,
+   "score": -0.327,
+   "rank": null,
+   "position": 0.9167,
+   "text": "The appellant was fighting for a just and righteous cause though not in a strictly lawful\nmanner. If the appellant had succeeded he would have been able to secure the right over the Chak\nRoad which was left by the Revenue authorities for the benefit of the villagers. These considerations,\ntherefore, may weigh with the Government for considering the question of remitting a portion of the\nsentence imposed on the appellant Ram Sajiwan and the learned counsel appearing for the State has\nassured us that these considerations would be conveyed to the Government. So far as the other\nRam Rattan And Ors vs State Of Uttar Pradesh on 26 November, 1976\nIndian Kanoon - http://indiankanoon.org/doc/1661290/\n7\n\nappellants are concerned, as the object of the appellants was merely to assert a supposed or bona\nfide claim of right, it cannot be said that they had any common intention to cause-grievous hurt."
+  },
+  {
+   "index": 23,
+   "para_no": 24,
+   "score": 0.5766,
+   "rank": null,
+   "position": 0.9583,
+   "text": "In\nthese circumstances, therefore, the charge under ss. 326/34 I.P.C. must necessarily fall. The\nconviction under s. 447 I.P.C. as also that under ss. 324/34 and 323/34 I.P.C. cannot be interfered\nwith in view of the evidence of assault made by the appellants on the witnesses Ram Khelawan,\nManohar, Sarabjit, Mewa Lal, Satro- han with their respective weapons. Having regard to the fact\nthat the appellants made a concerted attack either with a Biroo or lathis respectively on the\naforesaid prosecution witnesses they had undoubtedly a common intention to cause simple hurt to\nthese witnesses. For these reasons, therefore, we would affirm the con- victions and sentences passed on the\nappellant Ram Sajiwan but allow the appeal of the other appellants viz."
+  },
+  {
+   "index": 24,
+   "para_no": 25,
+   "score": -0.7669,
+   "rank": null,
+   "position": 1.0,
+   "text": "Ram Rattan and Ram\nSamujh to this extent that their convictions and sentences under ss. 326/34 I.P.C. are set aside, but\ntheir convictions and sentences under ss. 324/34, 323/34 and 447 I.P.C. will stand. If the appellants\nhave already served out their sentences they may be released. M..R. Appeal dismissed. Ram Rattan And Ors vs State Of Uttar Pradesh on 26 November, 1976\nIndian Kanoon - http://indiankanoon.org/doc/1661290/\n8"
+  }
+ ],
+ "caveats": [
+  "Scores rank paragraphs within this judgment; they are not probabilities (the extractor was trained with an up-weighted positive class).",
+  "The judgment has no printed paragraph numbers; 'para' numbers are ~120-word sentence groups counted from 1.",
+  "An editor's headnote was found and removed before scoring: the model never saw it.",
+  "No outcome model given (--judge): outcome and faithfulness were not computed."
+ ],
+ "seconds": 10.58,
+ "areas": {
+  "predicted": [
+   {
+    "area": "criminal",
+    "probability": 1.0,
+    "citations": [
+     {
+      "kind": "short",
+      "name": "ipc",
+      "count": 13
+     },
+     {
+      "kind": "docket",
+      "name": "criminal docket",
+      "count": 3
+     },
+     {
+      "kind": "act",
+      "name": "indian penal code",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "also_cited": []
+ },
+ "case": {
+  "title": "Ram Rattan And Ors vs State Of Uttar Pradesh on 26 November, 1976",
+  "roles": [
+   "Appellant",
+   "Respondent"
+  ],
+  "source": "pdf-title"
+ }
+}
