@@ -1,0 +1,8 @@
+torch>=2.6
+transformers>=4.57
+numpy
+scikit-learn
+tqdm
+pymupdf
+matplotlib
+pytest
