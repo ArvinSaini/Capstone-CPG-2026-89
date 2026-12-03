@@ -1,0 +1,31 @@
+{
+ "areas": [
+  "constitutional",
+  "criminal",
+  "civil",
+  "tax",
+  "service",
+  "property",
+  "family",
+  "corporate",
+  "arbitration",
+  "consumer"
+ ],
+ "thresholds": [
+  0.73,
+  0.52,
+  0.95,
+  0.6,
+  0.93,
+  0.94,
+  0.88,
+  0.22,
+  0.94,
+  0.06
+ ],
+ "source": "o2_results_mix30_additive_pars_s101.json: integral.sc_unmasked_tuned.thresholds (per-area cut-offs tuned on the unmasked validation split)",
+ "test_micro_f1": {
+  "sc_unmasked": 0.9515837846709339,
+  "delhi_unmasked": 0.9408625604059108
+ }
+}
