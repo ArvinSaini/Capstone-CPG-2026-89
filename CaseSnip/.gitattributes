@@ -1,0 +1,7 @@
+# LF line endings everywhere. The CSP in site/index.html carries a sha256 of the inline
+# import map, and CRLF endings would change that hash.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pt binary
