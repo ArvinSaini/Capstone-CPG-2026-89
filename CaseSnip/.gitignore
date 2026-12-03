@@ -1,0 +1,22 @@
+# model files (about 520 MB each) stay out of git
+*.pt
+
+# private or machine-specific files
+.env
+.env.*
+*.local
+*.local.*
+.vercel/
+.azure/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
