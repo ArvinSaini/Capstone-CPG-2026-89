@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# model files, dataset caches and checkpoints
+*.pt
+checkpoints/
+
+# run outputs
+logs/
+seed_log.txt
+
+# private or machine-specific files
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
