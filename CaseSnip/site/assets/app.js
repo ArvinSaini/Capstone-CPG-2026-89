@@ -20,13 +20,6 @@ function wakeModel() {
 }
 const SAMPLE_URL = 'data/sample-result.json';
 
-const EVIDENCE = [   // measured on 973 Supreme Court test judgments
-  { name: 'Read the last three paragraphs', spine: 'Last three', map: 0.314, p1: 12.7, colour: '#8a7b63' },
-  { name: 'Most typical paragraphs (no training)', spine: 'Most typical', map: 0.321, p1: 23.3, colour: '#6f6a5c' },
-  { name: 'Paragraphs read without context', spine: 'No context', map: 0.495, p1: 45.7, colour: '#3f5d6e' },
-  { name: 'Attention-only variant', spine: 'Attention only', map: 0.513, p1: 48.3, colour: '#2B5343' },
-  { name: 'CaseSnip', spine: 'CaseSnip', map: 0.514, p1: 48.6, colour: '#A9332B', ours: true },
-];
 const FLAG = ['var(--tape)', 'var(--green)', 'var(--brass)'];
 
 const ERRORS = {
@@ -109,9 +102,7 @@ const flagList = (ratio) => ratio.map((r) => `¶${r.para_no}`).join(', ');
 // Check the shape of a result before showing it (an odd reply must not break the page).
 const okCites = (c) => Array.isArray(c) && c.every((x) => x && typeof x.name === 'string' && Number.isFinite(+x.count));
 const okAreas = (a) => a == null || (typeof a === 'object' && Array.isArray(a.predicted)
-  && a.predicted.every((x) => x && typeof x.area === 'string' && okCites(x.citations))
-  && (a.also_cited == null || (Array.isArray(a.also_cited)
-    && a.also_cited.every((x) => x && typeof x.area === 'string' && okCites(x.citations)))));
+  && a.predicted.every((x) => x && typeof x.area === 'string' && okCites(x.citations)));
 
 function validResult(d) {
   const okPara = (p) => p && typeof p.text === 'string' && Number.isFinite(+p.index);
@@ -146,23 +137,14 @@ function evidence(c) {
   return `${titleCase(c.name)} ${n}`;
 }
 
-// The outcome: the judgment's own words, or the outcome model's guess, or nothing.
+// The words for the outcome stamp, or nothing when the reply has no outcome.
 function outcomeOf(data) {
   const o = data.outcome;
   if (o && (o.source === 'judgment' || o.source === 'model') && (o.label === 'allowed' || o.label === 'dismissed')) {
-    const what = /petition/i.test(o.evidence || '') ? 'Petition' : 'Appeal';
-    if (o.source === 'judgment') {
-      return { stamp: `${what} ${o.label}`, guess: false,
-        line: o.evidence ? [['b', 'Outcome'], ' · the judgment ends: "', o.evidence, '"']
-          : [['b', 'Outcome'], ' · stated at the end of the judgment'] };
-    }
-    const pct = Number.isFinite(+o.confidence) && o.confidence !== null ? ` (${Math.round(o.confidence * 100)}% sure)` : '';
-    return { stamp: `Likely ${o.label}`, guess: true,
-      line: [['b', 'Outcome'], ' · not stated in the usual closing words. The outcome model read the whole judgment and suggests ',
-        ['b', o.label], `${pct}.`] };
+    if (o.source === 'model') return o.label === 'allowed' ? 'Allowed' : 'Dismissed';
+    return `${/petition/i.test(o.evidence || '') ? 'Petition' : 'Appeal'} ${o.label}`;
   }
-  const legacy = { accepted: 'Appeal allowed', dismissed: 'Appeal dismissed' }[data.document?.stated_verdict];
-  return legacy ? { stamp: legacy, guess: false, line: null } : null;
+  return { accepted: 'Appeal allowed', dismissed: 'Appeal dismissed' }[data.document?.stated_verdict] || null;
 }
 
 let samplePromise = null;
@@ -200,23 +182,6 @@ document.addEventListener('click', (e) => {
 {
   const track = $('#ticker');
   [...track.children].forEach((c) => track.append(c.cloneNode(true)));   // so the loop has no gap
-}
-
-// the shelf of law reports
-{
-  const shelf = $('#shelf');
-  const max = 0.6;
-  const books = EVIDENCE.map((r) => el('div', {
-    class: `book${r.ours ? ' is-ours' : ''}`, style: `background:${r.colour}`, 'data-h': String(r.map / max),
-    title: `${r.name}: ${r.map.toFixed(3)}`,
-  }, el('span', { class: 'b-val', text: r.map.toFixed(2) }), el('span', { class: 'b-name', text: r.spine })));
-  shelf.append(...books);
-  const raise = () => books.forEach((b, i) => setTimeout(() => { b.style.height = `${+b.dataset.h * 100}%`; }, reduceMotion ? 0 : i * 120));
-  new IntersectionObserver((entries, obs) => {
-    if (entries.some((e) => e.isIntersecting)) { raise(); obs.disconnect(); }
-  }, { threshold: 0.35 }).observe(shelf);
-  $('#ev-rows').append(...EVIDENCE.map((r) => el('tr', { class: r.ours ? 'is-ours' : null },
-    el('td', { text: r.name }), el('td', { text: r.map.toFixed(3) }), el('td', { text: `${r.p1.toFixed(1)}%` }))));
 }
 
 // the live court record (a replay of a real run)
@@ -518,7 +483,7 @@ function render(data, { sample = false, previewOfUpload = false } = {}) {
   const roles = Array.isArray(data.case?.roles) && data.case.roles.length === 2 ? data.case.roles : ['Appellant', 'Respondent'];
   const textOf = (p) => clean(p.text);
 
-  // the caption: a cause title, with rubber stamps
+  // the caption: a cause title, with the outcome stamped on it
   $('#r-docket').textContent = ['Judgment', name.date && `decided ${name.date}`].filter(Boolean).join(' · ');
   $('#r-title').replaceChildren(...(name.parties
     ? [el('p', { class: 'p' }, name.parties[0], el('span', { class: 'role', text: roles[0] })),
@@ -526,16 +491,12 @@ function render(data, { sample = false, previewOfUpload = false } = {}) {
        el('p', { class: 'p' }, name.parties[1], el('span', { class: 'role', text: roles[1] }))]
     : [el('p', { class: 'p', text: name.title })]));
   const outcome = outcomeOf(data);
-  $('#r-stamps').replaceChildren(
-    outcome ? el('span', { class: `stamp stamp-verdict${outcome.guess ? ' stamp-guess' : ''}`, text: outcome.stamp }) : '',
-    doc.headnote_found ? el('span', { class: 'stamp stamp-head', text: 'Headnote set aside' }) : '');
-  $('#r-outcome').hidden = !outcome?.line;
-  $('#r-outcome').replaceChildren(...(outcome?.line ? [rich(outcome.line)] : []));
+  $('#r-stamps').replaceChildren(outcome ? el('span', { class: 'stamp stamp-verdict', text: outcome }) : '');
 
   renderAreas(data);
 
   const chips = [
-    sample && ['Sample result', 'is-sample'],
+    sample && [previewOfUpload ? 'Sample result, not your file' : 'Sample result', 'is-sample'],
     [`${doc.n_paragraphs} ${fallback ? 'passages' : 'paragraphs'}`],
     typeof data.seconds === 'number' && [`read in ${data.seconds.toFixed(1)} s`],
     (data.scoring?.windows?.length || 0) > 1 && [`read in ${data.scoring.windows.length} overlapping parts`],
@@ -544,15 +505,12 @@ function render(data, { sample = false, previewOfUpload = false } = {}) {
 
   // the three reasons, flagged
   $('#r-reasons').replaceChildren(...data.ratio.map((r, i) => {
-    const pct = Math.round(clamp01(Number(r.position) || 0) * 100);
     const text = textOf(r);
     const long = text.length > 900;
     const quote = el('blockquote', { class: long ? 'is-clamped' : null, text });
     return el('article', { class: 'reason', 'data-reveal': String(3 + i) },
       el('span', { class: 'r-flag', text: String(r.rank) }),
-      el('p', { class: 'where' }, el('b', { text: `${unit} ${r.para_no}` }),
-        el('span', { class: 'track', 'aria-hidden': 'true' }, el('i', { style: `left:${pct}%` })),
-        `${pct}% of the way through`),
+      el('p', { class: 'where' }, el('b', { text: `${unit} ${r.para_no}` })),
       quote,
       el('div', { class: 'tools' },
         long && el('button', { class: 'link', type: 'button', text: 'Show more', onclick: (e) => {
@@ -566,23 +524,6 @@ function render(data, { sample = false, previewOfUpload = false } = {}) {
   const byNo = new Map(data.paragraphs.map((p) => [p.para_no, p]));
   $('#r-summary').replaceChildren(...data.summary.para_nos.map((no) =>
     el('p', {}, el('sup', { text: `¶${no}` }), byNo.has(no) ? textOf(byNo.get(no)) : '')));
-
-  // notes from the server, without the technical ones
-  const notes = (data.caveats || [])
-    .filter((c) => !/--\w/.test(c) && !/outcome model/i.test(c))
-    .map((c) => c.replace(/\s*\(the extractor was trained[^)]*\)/, '')
-      .replace(/'para' numbers are ~120-word sentence groups counted from 1/, 'passages are groups of about 120 words, counted from 1'));
-  if (sample) notes.unshift(previewOfUpload
-    ? "The model isn't connected in this preview, so this is the bundled sample result, not the file you chose."
-    : 'This is a bundled sample: a real run of the model on a Supreme Court judgment.');
-  if (data.paragraphs.some((p) => /indiankanoon\.org\/doc/.test(p.text))) {
-    notes.push('Page headers printed into the PDF by Indian Kanoon are hidden from the text shown here.');
-  }
-  if (data.outcome?.source === 'model') {
-    notes.push("The outcome shown is the outcome model's guess: this judgment does not state it in the usual closing words. Check the judgment itself.");
-  }
-  notes.push('A research prototype trained on Supreme Court judgments with headnotes (mostly 1950s to 1990s). Not legal advice.');
-  $('#r-notes').replaceChildren(...notes.map((n) => el('li', { text: n })));
 
   // the whole judgment, marked up like a brief
   const r = rels(data.paragraphs);
@@ -621,8 +562,6 @@ function renderAreas(data) {
           ? a.citations.slice(0, 3).map(evidence).join(' · ')
           : 'nothing cited for it: read from the reasoning' })))
       : [el('li', { class: 'area is-none', text: 'No area of law stood out.' })])),
-    (areas.also_cited || []).length ? el('p', { class: 'areas-also', text: 'Also cited, not treated as an area here: '
-      + areas.also_cited.map((a) => `${areaName(a.area)} (${a.citations.slice(0, 2).map(evidence).join(', ')})`).join('; ') }) : '',
   ] : []));
 }
 
@@ -678,25 +617,28 @@ function download(name, type, content) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 const stem = () => caseName(titleOf(lastResult)).title.replace(/[^\w]+/g, '_').slice(0, 80) || 'judgment';
-$('#dl-json').addEventListener('click', () => lastResult
-  && download(`${stem()}.ratio.json`, 'application/json', JSON.stringify(lastResult, null, 2)));
+$('#dl-json').addEventListener('click', () => {
+  if (!lastResult) return;
+  const o = lastResult.outcome;
+  const out = o ? { ...lastResult, outcome: { label: o.label, evidence: o.evidence } } : lastResult;
+  download(`${stem()}.ratio.json`, 'application/json', JSON.stringify(out, null, 2));
+});
 $('#dl-md').addEventListener('click', () => {
   if (!lastResult) return;
   const d = lastResult;
   const clean = cleaner(titleOf(d));
   const unit = d.document?.numbering === 'fallback' ? 'Passage' : 'Paragraph';
   const o = outcomeOf(d);
-  const plain = (parts) => (parts || []).map((x) => (Array.isArray(x) ? x[1] : x)).join('');
   const areaLine = d.areas?.predicted?.length
     ? d.areas.predicted.map((a) => `${areaName(a.area)}${a.citations.length
       ? ` (${a.citations.slice(0, 3).map(evidence).join(', ')})` : ' (read from the reasoning)'}`).join('; ')
     : null;
   const md = [
     `# ${caseName(titleOf(d)).title}`, '',
-    ...(o ? [`**${o.stamp}**${o.line ? `: ${plain(o.line).replace(/^Outcome · /, '')}` : ''}`, ''] : []),
+    ...(o ? [`**${o}**`, ''] : []),
     ...(areaLine ? [`**Areas of law:** ${areaLine}`, ''] : []),
     '## The ratio, flagged', '',
-    ...d.ratio.flatMap((r) => [`**${r.rank}. ${unit} ${r.para_no}** (${Math.round(r.position * 100)}% of the way through)`, '', `> ${clean(r.text)}`, '']),
+    ...d.ratio.flatMap((r) => [`**${r.rank}. ${unit} ${r.para_no}**`, '', `> ${clean(r.text)}`, '']),
     '## In reading order', '',
     ...d.summary.para_nos.map((no) => `¶${no} ${clean(d.paragraphs.find((p) => p.para_no === no)?.text || '')}\n`),
     '---', '_CaseSnip · research prototype · not legal advice_', '',
